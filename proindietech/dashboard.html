@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <!-- Use Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color-light: #f3f4f6; /* gray-100 */
+            --text-color-light: #1f2937; /* gray-800 */
+            --card-bg-light: #ffffff;
+            --border-color-light: #e5e7eb; /* gray-200 */
+
+            --bg-color-dark: #111827; /* gray-900 */
+            --text-color-dark: #e5e7eb; /* gray-200 */
+            --card-bg-dark: #1f2937; /* gray-800 */
+            --border-color-dark: #374151; /* gray-700 */
+        }
+        
+        html.light {
+            background-color: var(--bg-color-light);
+            color: var(--text-color-light);
+        }
+        
+        html.dark {
+            background-color: var(--bg-color-dark);
+            color: var(--text-color-dark);
+        }
+
+        .card, .table-container {
+            background-color: var(--card-bg-dark);
+            border-color: var(--border-color-dark);
+        }
+        
+        html.light .card, html.light .table-container {
+            background-color: var(--card-bg-light);
+            border-color: var(--border-color-light);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .table-row-animation {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom scrollbar styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+
+        html.light ::-webkit-scrollbar-track {
+            background: #f3f4f6;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #4b5563;
+            border-radius: 4px;
+        }
+
+        html.light ::-webkit-scrollbar-thumb {
+            background-color: #9ca3af;
+        }
+
+        /* Styling for the theme toggle switch */
+        .theme-switch {
+            width: 48px;
+            height: 28px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8 transition-colors duration-300">
+
+    <!-- Main Dashboard Container -->
+    <div class="max-w-7xl mx-auto space-y-8">
+        <!-- Header with Title and Theme Switch -->
+        <header class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-gray-700 dark:border-gray-300 transition-colors duration-300">
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Dashboard Overview</h1>
+            <div class="flex items-center space-x-2">
+                <span class="text-sm font-medium">Light</span>
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span class="text-sm font-medium">Dark</span>
+            </div>
+        </header>
+
+        <!-- Count Bar Section -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="card p-6 rounded-2xl border transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+                <h2 class="text-lg font-semibold text-gray-400">Total Clients</h2>
+                <p id="client-count" class="text-4xl font-bold mt-2 text-blue-500">0</p>
+            </div>
+            <div class="card p-6 rounded-2xl border transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+                <h2 class="text-lg font-semibold text-gray-400">Total Staff</h2>
+                <p id="staff-count" class="text-4xl font-bold mt-2 text-green-500">0</p>
+            </div>
+            <div class="card p-6 rounded-2xl border transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+                <h2 class="text-lg font-semibold text-gray-400">Active Projects</h2>
+                <p id="active-projects-count" class="text-4xl font-bold mt-2 text-yellow-500">0</p>
+            </div>
+            <div class="card p-6 rounded-2xl border transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+                <h2 class="text-lg font-semibold text-gray-400">Completed Projects</h2>
+                <p id="completed-projects-count" class="text-4xl font-bold mt-2 text-purple-500">0</p>
+            </div>
+        </section>
+
+        <!-- Dynamic Tables Section -->
+        <section class="space-y-6">
+            
+            <!-- Clients Table -->
+            <div class="table-container card p-6 rounded-2xl border shadow-lg overflow-hidden">
+                <div class="flex items-center justify-between pb-4">
+                    <h2 class="text-2xl font-semibold">Client Information</h2>
+                    <button class="toggle-btn text-gray-400 hover:text-white transition-colors duration-200">
+                        <svg class="w-6 h-6 transform rotate-0 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+                <div class="table-content hidden transition-all duration-300">
+                    <div class="overflow-x-auto">
+                        <table id="clients-table" class="min-w-full divide-y divide-gray-700">
+                            <thead>
+                                <tr class="text-left text-gray-400 uppercase tracking-wider">
+                                    <th class="p-4">Name</th>
+                                    <th class="p-4">Contact No.</th>
+                                    <th class="p-4">Email ID</th>
+                                    <th class="p-4">Inquire Date</th>
+                                    <th class="p-4">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-700 text-gray-300">
+                                <tr class="table-row-animation">
+                                    <td class="p-4">John Doe</td>
+                                    <td class="p-4">+1-234-567-8901</td>
+                                    <td class="p-4">john.doe@example.com</td>
+                                    <td class="p-4">2024-01-15</td>
+                                    <td class="p-4">Interested in a new web application for their startup.</td>
+                                </tr>
+                                <tr class="table-row-animation">
+                                    <td class="p-4">Jane Smith</td>
+                                    <td class="p-4">+1-987-654-3210</td>
+                                    <td class="p-4">jane.smith@example.com</td>
+                                    <td class="p-4">2024-02-20</td>
+                                    <td class="p-4">Looking for a mobile app to manage their logistics.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Table -->
+            <div class="table-container card p-6 rounded-2xl border shadow-lg overflow-hidden">
+                <div class="flex items-center justify-between pb-4">
+                    <h2 class="text-2xl font-semibold">Staff Information</h2>
+                    <button class="toggle-btn text-gray-400 hover:text-white transition-colors duration-200">
+                        <svg class="w-6 h-6 transform rotate-0 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+                <div class="table-content hidden transition-all duration-300">
+                    <div class="overflow-x-auto">
+                        <table id="staff-table" class="min-w-full divide-y divide-gray-700">
+                            <thead>
+                                <tr class="text-left text-gray-400 uppercase tracking-wider">
+                                    <th class="p-4">Name</th>
+                                    <th class="p-4">Contact No.</th>
+                                    <th class="p-4">Email ID</th>
+                                    <th class="p-4">Joining Date</th>
+                                    <th class="p-4">Salary</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-700 text-gray-300">
+                                <tr class="table-row-animation">
+                                    <td class="p-4">Alex Johnson</td>
+                                    <td class="p-4">+1-111-222-3333</td>
+                                    <td class="p-4">alex.j@company.com</td>
+                                    <td class="p-4">2022-05-10</td>
+                                    <td class="p-4">$75,000</td>
+                                </tr>
+                                <tr class="table-row-animation">
+                                    <td class="p-4">Emily Davis</td>
+                                    <td class="p-4">+1-444-555-6666</td>
+                                    <td class="p-4">emily.d@company.com</td>
+                                    <td class="p-4">2023-01-25</td>
+                                    <td class="p-4">$80,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Active Projects Table -->
+            <div class="table-container card p-6 rounded-2xl border shadow-lg overflow-hidden">
+                <div class="flex items-center justify-between pb-4">
+                    <h2 class="text-2xl font-semibold">Active Projects</h2>
+                    <button class="toggle-btn text-gray-400 hover:text-white transition-colors duration-200">
+                        <svg class="w-6 h-6 transform rotate-0 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+                <div class="table-content hidden transition-all duration-300">
+                    <div class="overflow-x-auto">
+                        <table id="active-projects-table" class="min-w-full divide-y divide-gray-700">
+                            <thead>
+                                <tr class="text-left text-gray-400 uppercase tracking-wider">
+                                    <th class="p-4">Company Name</th>
+                                    <th class="p-4">Contact No.</th>
+                                    <th class="p-4">Email ID</th>
+                                    <th class="p-4">Website Title</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-700 text-gray-300">
+                                <tr class="table-row-animation">
+                                    <td class="p-4">Innovate Solutions Inc.</td>
+                                    <td class="p-4">+1-222-333-4444</td>
+                                    <td class="p-4">contact@innovate.com</td>
+                                    <td class="p-4">Innovate Solutions - Tech Solutions</td>
+                                </tr>
+                                <tr class="table-row-animation">
+                                    <td class="p-4">Global Logistics Co.</td>
+                                    <td class="p-4">+1-555-666-7777</td>
+                                    <td class="p-4">info@globallogistics.net</td>
+                                    <td class="p-4">Global Logistics - Supply Chain</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Projects Table -->
+            <div class="table-container card p-6 rounded-2xl border shadow-lg overflow-hidden">
+                <div class="flex items-center justify-between pb-4">
+                    <h2 class="text-2xl font-semibold">Completed Projects</h2>
+                    <button class="toggle-btn text-gray-400 hover:text-white transition-colors duration-200">
+                        <svg class="w-6 h-6 transform rotate-0 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+                <div class="table-content hidden transition-all duration-300">
+                    <div class="overflow-x-auto">
+                        <table id="completed-projects-table" class="min-w-full divide-y divide-gray-700">
+                            <thead>
+                                <tr class="text-left text-gray-400 uppercase tracking-wider">
+                                    <th class="p-4">Customer</th>
+                                    <th class="p-4">Company</th>
+                                    <th class="p-4">Project Name</th>
+                                    <th class="p-4">Start Date</th>
+                                    <th class="p-4">End Date</th>
+                                    <th class="p-4">Contact No.</th>
+                                    <th class="p-4">Email ID</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-700 text-gray-300">
+                                <tr class="table-row-animation">
+                                    <td class="p-4">Sarah Miller</td>
+                                    <td class="p-4">Tech Solutions Ltd.</td>
+                                    <td class="p-4">E-commerce Platform</td>
+                                    <td class="p-4">2023-03-01</td>
+                                    <td class="p-4">2023-09-30</td>
+                                    <td class="p-4">+1-777-888-9999</td>
+                                    <td class="p-4">sarah.m@customer.com</td>
+                                </tr>
+                                <tr class="table-row-animation">
+                                    <td class="p-4">David Brown</td>
+                                    <td class="p-4">Creative Minds Co.</td>
+                                    <td class="p-4">Portfolio Website</td>
+                                    <td class="p-4">2023-08-10</td>
+                                    <td class="p-4">2023-11-25</td>
+                                    <td class="p-4">+1-666-777-8888</td>
+                                    <td class="p-4">david.b@customer.com</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script>
+        // --- Theme Toggle Logic ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Set initial state from localStorage if available
+        if (localStorage.getItem('theme') === 'light') {
+            htmlElement.classList.remove('dark');
+            themeToggle.checked = false;
+        } else {
+            htmlElement.classList.add('dark');
+            themeToggle.checked = true;
+        }
+
+        themeToggle.addEventListener('change', () => {
+            if (themeToggle.checked) {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // --- Table Toggle Logic ---
+        const toggleButtons = document.querySelectorAll('.toggle-btn');
+
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tableContent = button.closest('.table-container').querySelector('.table-content');
+                const svgIcon = button.querySelector('svg');
+
+                if (tableContent.classList.contains('hidden')) {
+                    tableContent.classList.remove('hidden');
+                    svgIcon.classList.remove('rotate-0');
+                    svgIcon.classList.add('rotate-180');
+                    tableContent.style.maxHeight = tableContent.scrollHeight + "px"; // Expand to full height
+                } else {
+                    tableContent.classList.add('hidden');
+                    svgIcon.classList.remove('rotate-180');
+                    svgIcon.classList.add('rotate-0');
+                    tableContent.style.maxHeight = "0px"; // Collapse
+                }
+            });
+        });
+
+        // --- Count Bar Logic ---
+        function updateCounts() {
+            const clientCount = document.getElementById('clients-table').getElementsByTagName('tbody')[0].getElementsByTagName('tr').length;
+            const staffCount = document.getElementById('staff-table').getElementsByTagName('tbody')[0].getElementsByTagName('tr').length;
+            const activeProjectsCount = document.getElementById('active-projects-table').getElementsByTagName('tbody')[0].getElementsByTagName('tr').length;
+            const completedProjectsCount = document.getElementById('completed-projects-table').getElementsByTagName('tbody')[0].getElementsByTagName('tr').length;
+
+            document.getElementById('client-count').textContent = clientCount;
+            document.getElementById('staff-count').textContent = staffCount;
+            document.getElementById('active-projects-count').textContent = activeProjectsCount;
+            document.getElementById('completed-projects-count').textContent = completedProjectsCount;
+        }
+
+        // Run the function to set initial counts
+        document.addEventListener('DOMContentLoaded', updateCounts);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - ProIndieTech | Our Latest Projects & Case Studies</title>
+    <meta name="description" content="Explore ProIndieTech's portfolio of successful web development and software projects. See how we've helped businesses transform digitally.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          darkMode: 'class',
+        }
+    </script>
+    
+    <script>
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-inter bg-white dark:bg-gray-900 transition-colors duration-300">
+    <nav class="fixed w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="home.html" class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
+                            <img src="images/remove_the_backgroun-removebg-preview.png" alt="Company logo" style="max-height:40px; max-width:120px; width:auto; height:auto;" class="align-middle" />
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-4">
+                        <a href="home.html" class="nav-link text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="about.html" class="nav-link text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 px-3 py-2 text-sm font-medium transition-colors">About Us</a>
+                        <a href="services.html" class="nav-link text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 px-3 py-2 text-sm font-medium transition-colors">Services</a>
+                        <a href="portfolio.html" class="nav-link text-blue-600 dark:text-blue-400 px-3 py-2 text-sm font-medium font-semibold">Portfolio</a>
+                        <a href="contact.html" class="nav-link text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+                        <a href="contact.html" class="btn-primary-animated text-white px-6 py-2 rounded-full text-sm font-medium">Get Started</a>
+
+                        <button id="theme-toggle" type="button" class="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:focus:ring-offset-gray-900">
+                            <svg id="theme-icon-sun" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                            <svg id="theme-icon-moon" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="md:hidden flex items-center">
+                    <button id="theme-toggle-mobile" type="button" class="mr-4 p-2 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none">
+                         <svg id="theme-icon-sun-mobile" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                         <svg id="theme-icon-moon-mobile" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                    </button>
+                    <button id="mobile-menu-button" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="md:hidden hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="home.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 font-medium">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 font-medium">About</a>
+                <a href="services.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 font-medium">Services</a>
+                <a href="portfolio.html" class="block px-3 py-2 text-blue-600 dark:text-blue-400 font-semibold">Portfolio</a>
+                <a href="contact.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 font-medium">Contact</a>
+                <a href="contact.html" class="block mx-3 mt-3 btn-primary-animated text-white px-4 py-2 rounded-full text-center font-medium">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-24 pb-16 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-purple-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+                    Our 
+                    <span class="gradient-text">
+                        Portfolio
+                    </span>
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Discover the innovative solutions we've crafted for businesses across various industries. Each project represents our commitment to excellence and client success.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active bg-blue-600 text-white px-6 py-3 rounded-full font-medium" data-filter="all">
+                    All Projects
+                </button>
+                <button class="filter-btn bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 px-6 py-3 rounded-full font-medium hover:bg-blue-600 dark:hover:bg-blue-500 hover:text-white dark:hover:text-white transition-colors" data-filter="web">
+                    Web Development
+                </button>
+                <button class="filter-btn bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 px-6 py-3 rounded-full font-medium hover:bg-blue-600 dark:hover:bg-blue-500 hover:text-white dark:hover:text-white transition-colors" data-filter="mobile">
+                    Mobile Apps
+                </button>
+                <button class="filter-btn bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 px-6 py-3 rounded-full font-medium hover:bg-blue-600 dark:hover:bg-blue-500 hover:text-white dark:hover:text-white transition-colors" data-filter="software">
+                    Custom Software
+                </button>
+                <button class="filter-btn bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 px-6 py-3 rounded-full font-medium hover:bg-blue-600 dark:hover:bg-blue-500 hover:text-white dark:hover:text-white transition-colors" data-filter="ecommerce">
+                    E-commerce
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <div class="portfolio-item group" data-category="web ecommerce">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-2xl dark:shadow-black/20 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                        <div class="relative overflow-hidden bg-gradient-to-br from-blue-500 to-purple-600 h-48">
+                            <div class="absolute inset-0 bg-black/10 backdrop-blur-sm flex items-center justify-center">
+                                <div class="text-center text-white p-6">
+                                    <i class="fas fa-shopping-cart text-4xl mb-4"></i>
+                                    <h4 class="text-xl font-semibold">TechFlow E-commerce</h4>
+                                    <p class="text-sm opacity-90 mt-2">Modern online store</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <i class="fas fa-external-link-alt text-2xl mb-4"></i>
+                                <h4 class="text-xl font-bold mb-2">TechFlow E-commerce</h4>
+                                <p class="text-sm mb-4">Complete e-commerce solution with advanced features</p>
+                                <button class="bg-white text-blue-600 px-4 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors" onclick="openProjectModal('techflow')">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">TechFlow E-commerce Platform</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">A comprehensive e-commerce solution with payment integration, inventory management, and analytics dashboard.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-1 rounded-full text-xs">React</span>
+                                <span class="bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-1 rounded-full text-xs">Node.js</span>
+                                <span class="bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-1 rounded-full text-xs">MongoDB</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-calendar mr-1"></i>
+                                    2025
+                                
+                                </div>
+                                <button onclick="openProjectModal('techflow')" class="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-medium text-sm">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group" data-category="mobile software">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-2xl dark:shadow-black/20 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                        <div class="relative overflow-hidden bg-gradient-to-br from-green-500 to-teal-600 h-48">
+                            <div class="absolute inset-0 bg-black/10 backdrop-blur-sm flex items-center justify-center">
+                                <div class="text-center text-white p-6">
+                                    <i class="fas fa-mobile-alt text-4xl mb-4"></i>
+                                    <h4 class="text-xl font-semibold"></h4>
+                                    <p class="text-sm opacity-90 mt-2">websit</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <i class="fas fa-external-link-alt text-2xl mb-4"></i>
+                                <h4 class="text-xl font-bold mb-2">Healthcare system</h4>
+                                <p class="text-sm mb-4">car rental management websit  application</p>
+                                <button class="bg-white text-green-600 px-4 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors" onclick="openProjectModal('medcare')">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">car rental webiste</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Cross-platform mobile app for car rental management with appointment booking and telemedicine features.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300 px-3 py-1 rounded-full text-xs">React Native</span>
+                                <span class="bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300 px-3 py-1 rounded-full text-xs">Firebase</span>
+                                <span class="bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300 px-3 py-1 rounded-full text-xs">car rental </span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-calendar mr-1"></i>
+                                    2025
+                                </div>
+                                <button onclick="openProjectModal('medcare')" class="text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300 font-medium text-sm">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group" data-category="web software">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-2xl dark:shadow-black/20 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                        <div class="relative overflow-hidden bg-gradient-to-br from-purple-500 to-pink-600 h-48">
+                            <div class="absolute inset-0 bg-black/10 backdrop-blur-sm flex items-center justify-center">
+                                <div class="text-center text-white p-6">
+                                    <i class="fas fa-chart-line text-4xl mb-4"></i>
+                                    <h4 class="text-xl font-semibold">DataViz Analytics</h4>
+                                    <p class="text-sm opacity-90 mt-2">Data visualization</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <i class="fas fa-external-link-alt text-2xl mb-4"></i>
+                                <h4 class="text-xl font-bold mb-2">DataViz Analytics</h4>
+                                <p class="text-sm mb-4">Advanced data visualization and analytics platform</p>
+                                <button class="bg-white text-purple-600 px-4 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors" onclick="openProjectModal('dataviz')">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">DataViz Analytics Platform</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Real-time data visualization platform with interactive dashboards and advanced analytics capabilities.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-1 rounded-full text-xs">Vue.js</span>
+                                <span class="bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-1 rounded-full text-xs">D3.js</span>
+                                <span class="bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-1 rounded-full text-xs">Python</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-calendar mr-1"></i>
+                                    2025
+                                </div>
+                                <button onclick="openProjectModal('dataviz')" class="text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300 font-medium text-sm">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group" data-category="web software">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-2xl dark:shadow-black/20 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                        <div class="relative overflow-hidden bg-gradient-to-br from-orange-500 to-red-600 h-48">
+                            <div class="absolute inset-0 bg-black/10 backdrop-blur-sm flex items-center justify-center">
+                                <div class="text-center text-white p-6">
+                                    <i class="fas fa-graduation-cap text-4xl mb-4"></i>
+                                    <h4 class="text-xl font-semibold">EduLearn LMS</h4>
+                                    <p class="text-sm opacity-90 mt-2">Learning management</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <i class="fas fa-external-link-alt text-2xl mb-4"></i>
+                                <h4 class="text-xl font-bold mb-2">EduLearn LMS</h4>
+                                <p class="text-sm mb-4">Complete learning management system</p>
+                                <button class="bg-white text-orange-600 px-4 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors" onclick="openProjectModal('edulearn')">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">EduLearn Learning Platform</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Comprehensive learning management system with course creation, student tracking, and assessment tools.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300 px-3 py-1 rounded-full text-xs">Angular</span>
+                                <span class="bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300 px-3 py-1 rounded-full text-xs">.NET</span>
+                                <span class="bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300 px-3 py-1 rounded-full text-xs">SQL Server</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-calendar mr-1"></i>
+                                    2025
+                                </div>
+                                <button onclick="openProjectModal('edulearn')" class="text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300 font-medium text-sm">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group" data-category="web mobile">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-2xl dark:shadow-black/20 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                        <div class="relative overflow-hidden bg-gradient-to-br from-amber-500 to-orange-600 h-48">
+                            <div class="absolute inset-0 bg-black/10 backdrop-blur-sm flex items-center justify-center">
+                                <div class="text-center text-white p-6">
+                                    <i class="fas fa-utensils text-4xl mb-4"></i>
+                                    <h4 class="text-xl font-semibold">RestaurantPro</h4>
+                                    <p class="text-sm opacity-90 mt-2">Restaurant management</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <i class="fas fa-external-link-alt text-2xl mb-4"></i>
+                                <h4 class="text-xl font-bold mb-2">RestaurantPro</h4>
+                                <p class="text-sm mb-4">Complete restaurant management solution</p>
+                                <button class="bg-white text-amber-600 px-4 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors" onclick="openProjectModal('restaurant')">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">RestaurantPro Management</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Full-stack restaurant management system with POS, inventory, and customer management features.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300 px-3 py-1 rounded-full text-xs">React</span>
+                                <span class="bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300 px-3 py-1 rounded-full text-xs">Express</span>
+                                <span class="bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300 px-3 py-1 rounded-full text-xs">PostgreSQL</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-calendar mr-1"></i>
+                                    2025
+                                </div>
+                                <button onclick="openProjectModal('restaurant')" class="text-amber-600 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 font-medium text-sm">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item group" data-category="mobile software">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-2xl dark:shadow-black/20 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                        <div class="relative overflow-hidden bg-gradient-to-br from-emerald-500 to-teal-600 h-48">
+                            <div class="absolute inset-0 bg-black/10 backdrop-blur-sm flex items-center justify-center">
+                                <div class="text-center text-white p-6">
+                                    <i class="fas fa-dollar-sign text-4xl mb-4"></i>
+                                    <h4 class="text-xl font-semibold">FinanceTracker</h4>
+                                    <p class="text-sm opacity-90 mt-2">Financial management</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-overlay">
+                                <i class="fas fa-external-link-alt text-2xl mb-4"></i>
+                                <h4 class="text-xl font-bold mb-2">FinanceTracker</h4>
+                                <p class="text-sm mb-4">Personal finance management app</p>
+                                <button class="bg-white text-emerald-600 px-4 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors" onclick="openProjectModal('finance')">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">FinanceTracker Mobile App</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Personal finance management app with budgeting, expense tracking, and financial insights.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 px-3 py-1 rounded-full text-xs">Flutter</span>
+                                <span class="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 px-3 py-1 rounded-full text-xs">Dart</span>
+                                <span class="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 px-3 py-1 rounded-full text-xs">Firebase</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-sm text-gray-500 dark:text-gray-400">
+                                    <i class="fas fa-calendar mr-1"></i>
+                                    2025
+                                </div>
+                                <button onclick="openProjectModal('finance')" class="text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300 font-medium text-sm">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Project Statistics</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Numbers that speak to our commitment to delivering exceptional results for our clients.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg dark:shadow-2xl dark:shadow-black/20">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-project-diagram text-2xl text-blue-600 dark:text-blue-400"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-900 dark:text-white mb-2 counter" data-target="10" data-suffix="+">10+</div>
+                    <div class="text-gray-600 dark:text-gray-300">Projects Completed</div>
+                </div>
+                
+                <div class="text-center bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg dark:shadow-2xl dark:shadow-black/20">
+                    <div class="w-16 h-16 bg-green-100 dark:bg-green-900/50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-2xl text-green-600 dark:text-green-400"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-900 dark:text-white mb-2 counter" data-target="98" data-suffix="%">98%</div>
+                    <div class="text-gray-600 dark:text-gray-300">Happy Clients</div>
+                </div>
+                
+                <div class="text-center bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg dark:shadow-2xl dark:shadow-black/20">
+                    <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900/50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-code text-2xl text-purple-600 dark:text-purple-400"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-900 dark:text-white mb-2 counter" data-target="500000" data-suffix="+">50000+</div>
+                    <div class="text-gray-600 dark:text-gray-300">Lines of Code</div>
+                </div>
+                
+                <div class="text-center bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg dark:shadow-2xl dark:shadow-black/20">
+                    <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900/50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-2xl text-orange-600 dark:text-orange-400"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-900 dark:text-white mb-2 counter" data-target="100" data-suffix="%">99%</div>
+                    <div class="text-gray-600 dark:text-gray-300">On-Time Delivery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">What Our Clients Say</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Don't just take our word for it. Hear from the businesses we've helped transform digitally.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-gray-800 dark:to-blue-900/30 rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 dark:text-white">Ram Jadhav</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">CEO, TechFlow Solutions</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 italic mb-4">
+                        "ProIndieTech transformed our e-commerce platform beyond our expectations. The new system increased our sales by 300% in the first quarter alone."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-green-50 to-green-100 dark:from-gray-800 dark:to-green-900/30 rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 dark:text-white">Yash Kadam</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Director, Car Rental</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 italic mb-4">
+                        "The Car Rental website developed by ProIndieTech has revolutionized how we manage patient appointments and Car records. Exceptional work!"
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-gray-800 dark:to-purple-900/30 rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 dark:text-white">Indrajit Rathode</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">CTO, DataViz Analytics</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 italic mb-4">
+                        "The data visualization platform created by ProIndieTech has become the cornerstone of our business intelligence strategy. Highly recommended!"
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">
+                Ready to Join Our Success Stories?
+            </h2>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                Let's discuss your project and create the next innovative solution that will drive your business forward.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transform hover:scale-105 transition-all duration-200 shadow-lg">
+                    Start Your Project
+                </a>
+                <a href="services.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all duration-200">
+                    View Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-4">
+                        ProIndieTech
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Empowering businesses through innovative web development and custom software solutions. Your vision, our expertise.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.instagram.com/proinditech_solutions?igsh=dWxmYjlqdW1vNGU5" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Services</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="services.html" class="hover:text-white transition-colors">Web Development</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Custom Software</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Mobile Apps</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Company</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="portfolio.html" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 ProIndieTech. All rights reserved. Built with excellence for the digital future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="modal-title" class="text-2xl font-bold text-gray-900 dark:text-white"></h3>
+                    <button onclick="closeProjectModal()" class="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 text-2xl">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="modal-content">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/portfolio.js"></script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - ProIndieTech | Web Development & Software Solutions</title>
+    <meta name="description" content="Explore ProIndieTech's comprehensive web development and software services. From custom websites to enterprise applications, we deliver excellence.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          darkMode: 'class',
+        }
+    </script>
+    
+    <script>
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-inter bg-white dark:bg-gray-900 transition-colors duration-300">
+    <nav class="fixed w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="home.html" class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
+                            <img src="images/remove_the_backgroun-removebg-preview.png" alt="Company logo" style="max-height:40px; max-width:120px; width:auto; height:auto;" class="align-middle" />
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-4">
+                        <a href="home.html" class="nav-link text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="about.html" class="nav-link text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 px-3 py-2 text-sm font-medium transition-colors">About Us</a>
+                        <a href="services.html" class="nav-link text-blue-600 dark:text-blue-400 px-3 py-2 text-sm font-medium font-semibold">Services</a>
+                        <a href="portfolio.html" class="nav-link text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 px-3 py-2 text-sm font-medium transition-colors">Portfolio</a>
+                        <a href="contact.html" class="nav-link text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400 px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+                        <a href="contact.html" class="btn-primary-animated text-white px-6 py-2 rounded-full text-sm font-medium">Get Started</a>
+
+                        <button id="theme-toggle" type="button" class="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:focus:ring-offset-gray-900">
+                            <svg id="theme-icon-sun" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                            <svg id="theme-icon-moon" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="md:hidden flex items-center">
+                    <button id="theme-toggle-mobile" type="button" class="mr-4 p-2 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none">
+                         <svg id="theme-icon-sun-mobile" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                         <svg id="theme-icon-moon-mobile" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                    </button>
+                    <button id="mobile-menu-button" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="md:hidden hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="home.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 font-medium">Home</a>
+                <a href="about.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 font-medium">About</a>
+                <a href="services.html" class="block px-3 py-2 text-blue-600 dark:text-blue-400 font-semibold">Services</a>
+                <a href="portfolio.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 font-medium">Portfolio</a>
+                <a href="contact.html" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 font-medium">Contact</a>
+                <a href="contact.html" class="block mx-3 mt-3 btn-primary-animated text-white px-4 py-2 rounded-full text-center font-medium">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-24 pb-16 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-purple-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+                    Our 
+                    <span class="gradient-text">
+                        Services
+                    </span>
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Comprehensive digital solutions tailored to your business needs. From concept to deployment, we deliver excellence at every step of your digital journey.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="group bg-white dark:bg-gray-800 rounded-3xl shadow-lg hover:shadow-2xl dark:shadow-2xl dark:shadow-black/20 transition-all duration-300 p-8 border border-gray-100 dark:border-gray-700 hover:border-blue-200 dark:hover:border-blue-500">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-globe text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Web Development</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                        Modern, responsive websites and web applications built with cutting-edge technologies to deliver exceptional user experiences.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-blue-600 dark:text-blue-400 mr-3"></i>
+                            Custom Website Development
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-blue-600 dark:text-blue-400 mr-3"></i>
+                            E-commerce Solutions
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-blue-600 dark:text-blue-400 mr-3"></i>
+                            Progressive Web Apps (PWA)
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-blue-600 dark:text-blue-400 mr-3"></i>
+                            CMS Integration
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-blue-600 dark:text-blue-400 mr-3"></i>
+                            Performance Optimization
+                        </li>
+                    </ul>
+                    <div class="mb-6">
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-2">Technologies:</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-1 rounded-full text-sm">React</span>
+                            <span class="bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-1 rounded-full text-sm">Vue.js</span>
+                            <span class="bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-1 rounded-full text-sm">Node.js</span>
+                            <span class="bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 px-3 py-1 rounded-full text-sm">PHP</span>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-semibold hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+                        Learn More 
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <div class="group bg-white dark:bg-gray-800 rounded-3xl shadow-lg hover:shadow-2xl dark:shadow-2xl dark:shadow-black/20 transition-all duration-300 p-8 border border-gray-100 dark:border-gray-700 hover:border-purple-200 dark:hover:border-purple-500">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-cogs text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Custom Software</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                        Tailored software solutions designed to streamline your business processes and drive operational efficiency.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-purple-600 dark:text-purple-400 mr-3"></i>
+                            Business Applications
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-purple-600 dark:text-purple-400 mr-3"></i>
+                            Desktop Software
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-purple-600 dark:text-purple-400 mr-3"></i>
+                            API Development
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-purple-600 dark:text-purple-400 mr-3"></i>
+                            Database Design
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-purple-600 dark:text-purple-400 mr-3"></i>
+                            System Integration
+                        </li>
+                    </ul>
+                    <div class="mb-6">
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-2">Technologies:</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-1 rounded-full text-sm">Python</span>
+                            <span class="bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-1 rounded-full text-sm">Java</span>
+                            <span class="bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-1 rounded-full text-sm">.NET</span>
+                            <span class="bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 px-3 py-1 rounded-full text-sm">C++</span>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="inline-flex items-center text-purple-600 dark:text-purple-400 font-semibold hover:text-purple-700 dark:hover:text-purple-300 transition-colors">
+                        Learn More 
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <div class="group bg-white dark:bg-gray-800 rounded-3xl shadow-lg hover:shadow-2xl dark:shadow-2xl dark:shadow-black/20 transition-all duration-300 p-8 border border-gray-100 dark:border-gray-700 hover:border-green-200 dark:hover:border-green-500">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-mobile-alt text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Mobile Solutions</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                        Native and cross-platform mobile applications that engage users and deliver seamless experiences across all devices.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-green-600 dark:text-green-400 mr-3"></i>
+                            iOS App Development
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-green-600 dark:text-green-400 mr-3"></i>
+                            Android App Development
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-green-600 dark:text-green-400 mr-3"></i>
+                            Cross-Platform Apps
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-green-600 dark:text-green-400 mr-3"></i>
+                            UI/UX Design
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check-circle text-green-600 dark:text-green-400 mr-3"></i>
+                            App Store Optimization
+                        </li>
+                    </ul>
+                    <div class="mb-6">
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-2">Technologies:</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300 px-3 py-1 rounded-full text-sm">React Native</span>
+                            <span class="bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300 px-3 py-1 rounded-full text-sm">Flutter</span>
+                            <span class="bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300 px-3 py-1 rounded-full text-sm">Swift</span>
+                            <span class="bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300 px-3 py-1 rounded-full text-sm">Kotlin</span>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="inline-flex items-center text-green-600 dark:text-green-400 font-semibold hover:text-green-700 dark:hover:text-green-300 transition-colors">
+                        Learn More 
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Additional Services</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Comprehensive support services to ensure your digital success from launch to long-term growth.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-palette text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">UI/UX Design</h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                        User-centered design that creates intuitive and engaging experiences for your customers.
+                    </p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-sky-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-cloud text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Cloud Solutions</h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                        Scalable cloud infrastructure and deployment solutions for optimal performance and reliability.
+                    </p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-tools text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Maintenance & Support</h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                        Ongoing maintenance, updates, and technical support to keep your applications running smoothly.
+                    </p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-lightbulb text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Technology Consulting</h3>
+                    <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                        Strategic technology guidance to help you make informed decisions about your digital transformation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Our Development Approach</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    We follow industry best practices and agile methodologies to deliver high-quality solutions on time and within budget.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-gray-800 dark:to-blue-900/30 rounded-3xl p-8 h-full">
+                        <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-comments text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Discovery & Consultation</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">
+                            We begin with in-depth discussions to understand your business objectives, target audience, and technical requirements.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                            <li>• Requirements gathering</li>
+                            <li>• Market analysis</li>
+                            <li>• Technology recommendation</li>
+                            <li>• Project timeline</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-gray-800 dark:to-purple-900/30 rounded-3xl p-8 h-full">
+                        <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-code text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Design & Development</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">
+                            Our expert team creates wireframes, designs, and develops your solution using agile methodologies and best practices.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                            <li>• UI/UX design</li>
+                            <li>• Agile development</li>
+                            <li>• Regular updates</li>
+                            <li>• Quality assurance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 dark:from-gray-800 dark:to-green-900/30 rounded-3xl p-8 h-full">
+                        <div class="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-rocket text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Launch & Support</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">
+                            We deploy your solution, provide comprehensive training, and offer ongoing support to ensure continued success.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                            <li>• Deployment & testing</li>
+                            <li>• User training</li>
+                            <li>• Performance monitoring</li>
+                            <li>• Ongoing maintenance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- <section class="py-20 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Service Packages</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Choose from our flexible service packages designed to meet different business needs and budgets.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg dark:shadow-2xl dark:shadow-black/20 p-8 relative">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Starter</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Perfect for small businesses and startups</p>
+                        <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">$2,999</div>
+                        <div class="text-gray-500 dark:text-gray-400">Starting from</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Custom Website Design</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Responsive Development</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Basic SEO Setup</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Contact Forms</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">30 Days Support</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="contact.html" class="block w-full bg-blue-600 text-white text-center py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors">
+                        Get Started
+                    </a>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl dark:shadow-2xl dark:shadow-black/20 p-8 relative border-2 border-blue-600 dark:border-blue-400">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-blue-600 dark:bg-blue-400 text-white dark:text-gray-900 px-6 py-2 rounded-full text-sm font-semibold">Most Popular</span>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Professional</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Ideal for growing businesses</p>
+                        <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">$7,999</div>
+                        <div class="text-gray-500 dark:text-gray-400">Starting from</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Advanced Web Application</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Custom Backend Development</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Database Integration</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">API Development</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">90 Days Support</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="contact.html" class="block w-full bg-blue-600 text-white text-center py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors">
+                        Get Started
+                    </a>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg dark:shadow-2xl dark:shadow-black/20 p-8 relative">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Enterprise</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">For large-scale applications</p>
+                        <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">Custom</div>
+                        <div class="text-gray-500 dark:text-gray-400">Quote available</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Complex Software Solutions</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">System Integration</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Cloud Infrastructure</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">Dedicated Support Team</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 dark:text-green-400 mr-3"></i>
+                            <span class="text-gray-700 dark:text-gray-300">1 Year Support</span>
+                        </li>
+                    </ul> -->
+                    
+                    <a href="contact.html" class="block w-full bg-gray-900 dark:bg-gray-700 text-white text-center py-3 rounded-full font-semibold hover:bg-gray-800 dark:hover:bg-gray-600 transition-colors">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">
+                Ready to Start Your Project?
+            </h2>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                Let's discuss your requirements and create a custom solution that drives your business forward.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transform hover:scale-105 transition-all duration-200 shadow-lg">
+                    Get Free Quote
+                </a>
+                <a href="portfolio.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all duration-200">
+                    View Portfolio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-4">
+                        ProIndieTech
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Empowering businesses through innovative web development and custom software solutions. Your vision, our expertise.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/in/proindietech-solutions-869504388/" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.instagram.com/proindietech_solutions/?hl=en" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Services</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="services.html" class="hover:text-white transition-colors">Web Development</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Custom Software</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Mobile Apps</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Company</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="portfolio.html" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 ProIndieTech. All rights reserved. Built with excellence for the digital future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
